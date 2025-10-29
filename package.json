@@ -1,0 +1,14 @@
+{
+  "name": "gatekeeper-app",
+  "version": "1.0.0",
+  "description": "A simple login/signup app using a JSON file.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "express": "^4.19.2"
+  }
+}

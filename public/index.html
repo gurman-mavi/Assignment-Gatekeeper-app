@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Academy Gatekeeper</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Simple transition for a cleaner look */
+    .form-container {
+      transition: opacity 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans flex items-center justify-center min-h-screen">
+
+  <div class="bg-gray-800 p-8 rounded-lg shadow-2xl w-full max-w-md border border-gray-700">
+    
+    <h1 class="text-3xl font-bold text-center text-cyan-400 mb-6">
+      Code Academy Portal
+    </h1>
+
+    <!-- Tab-like Navigation -->
+    <div class="flex mb-6 border-b border-gray-700">
+      <button id="show-login" class="flex-1 py-3 text-lg font-medium text-cyan-400 border-b-2 border-cyan-400 focus:outline-none">
+        Login
+      </button>
+      <button id="show-signup" class="flex-1 py-3 text-lg font-medium text-gray-400 hover:text-white focus:outline-none">
+        Sign Up
+      </button>
+    </div>
+
+    <!-- Message Display Area -->
+    <div id="message-display" class="mb-4 text-center p-3 rounded-md hidden"></div>
+
+    <!-- Login Form (Visible by default) -->
+    <div id="login-container" class="form-container">
+      <form id="login-form" class="space-y-6">
+        <div>
+          <label for="login-username" class="block text-sm font-medium text-gray-300">Student Username</label>
+          <input type="text" id="login-username" name="username" required
+                 class="mt-1 block w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-md shadow-sm text-white focus:outline-none focus:ring-cyan-500 focus:border-cyan-500">
+        </div>
+        <div>
+          <label for="login-password" class="block text-sm font-medium text-gray-300">Password</label>
+          <input type="password" id="login-password" name="password" required
+                 class="mt-1 block w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-md shadow-sm text-white focus:outline-none focus:ring-cyan-500 focus:border-cyan-500">
+        </div>
+        <button type="submit"
+                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-cyan-600 hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500">
+          Enter Portal
+        </button>
+      </form>
+    </div>
+
+    <!-- Signup Form (Hidden by default) -->
+    <div id="signup-container" class="form-container hidden opacity-0">
+      <form id="signup-form" class="space-y-6">
+        <div>
+          <label for="signup-username" class="block text-sm font-medium text-gray-300">New Student Username</label>
+          <input type="text" id="signup-username" name="username" required
+                 class="mt-1 block w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-md shadow-sm text-white focus:outline-none focus:ring-cyan-500 focus:border-cyan-500">
+        </div>
+        <div>
+          <label for="signup-password" class="block text-sm font-medium text-gray-300">Create Password</label>
+          <input type="password" id="signup-password" name="password" required
+                 class="mt-1 block w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-md shadow-sm text-white focus:outline-none focus:ring-cyan-500 focus:border-cyan-500">
+        </div>
+        <button type="submit"
+                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+          Register
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    // Get all the elements we need
+    const showLoginBtn = document.getElementById('show-login');
+    const showSignupBtn = document.getElementById('show-signup');
+    
+    const loginContainer = document.getElementById('login-container');
+    const signupContainer = document.getElementById('signup-container');
+    
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    
+    const messageDisplay = document.getElementById('message-display');
+
+    // --- Tab Switching Logic ---
+    showLoginBtn.addEventListener('click', () => {
+      // Show login, hide signup
+      loginContainer.classList.remove('hidden', 'opacity-0');
+      signupContainer.classList.add('hidden', 'opacity-0');
+      
+      // Update button styles
+      showLoginBtn.classList.add('text-cyan-400', 'border-cyan-400');
+      showLoginBtn.classList.remove('text-gray-400', 'hover:text-white');
+      
+      showSignupBtn.classList.add('text-gray-400', 'hover:text-white');
+      showSignupBtn.classList.remove('text-cyan-400', 'border-cyan-400');
+      
+      messageDisplay.classList.add('hidden'); // Hide messages on tab switch
+    });
+
+    showSignupBtn.addEventListener('click', () => {
+      // Show signup, hide login
+      signupContainer.classList.remove('hidden', 'opacity-0');
+      loginContainer.classList.add('hidden', 'opacity-0');
+      
+      // Update button styles
+      showSignupBtn.classList.add('text-cyan-400', 'border-cyan-400');
+      showSignupBtn.classList.remove('text-gray-400', 'hover:text-white');
+      
+      showLoginBtn.classList.add('text-gray-400', 'hover:text-white');
+      showLoginBtn.classList.remove('text-cyan-400', 'border-cyan-400');
+      
+      messageDisplay.classList.add('hidden'); // Hide messages on tab switch
+    });
+
+    // --- Form Submission Logic ---
+
+    /**
+     * Helper function to show messages
+     * @param {string} message - The text to display
+     * @param {boolean} isError - True for red, false for green
+     */
+    function showMessage(message, isError = false) {
+      messageDisplay.textContent = message;
+      messageDisplay.classList.remove('hidden');
+      
+      if (isError) {
+        messageDisplay.classList.add('bg-red-900', 'text-red-200');
+        messageDisplay.classList.remove('bg-green-900', 'text-green-200');
+      } else {
+        messageDisplay.classList.add('bg-green-900', 'text-green-200');
+        messageDisplay.classList.remove('bg-red-900', 'text-red-200');
+      }
+    }
+
+    // Handle Signup
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault(); // Stop the form from submitting normally
+      
+      const formData = new FormData(signupForm);
+      const data = Object.fromEntries(formData.entries());
+      
+      try {
+        const response = await fetch('/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showMessage(result.message, false);
+          signupForm.reset();
+          // Switch to login tab after successful signup
+          showLoginBtn.click();
+        } else {
+          showMessage(result.message, true);
+        }
+      } catch (err) {
+        showMessage('An error occurred. Please try again.', true);
+      }
+    });
+
+    // Handle Login
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(loginForm);
+      const data = Object.fromEntries(formData.entries());
+      
+      try {
+        const response = await fetch('/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showMessage(result.message, false);
+          loginForm.reset();
+          // On success, you could hide the forms and show a "portal" link
+          // For this example, we just show the success message.
+        } else {
+          showMessage(result.message, true);
+        }
+      } catch (err) {
+        showMessage('An error occurred. Please try again.', true);
+      }
+    });
+
+  </script>
+</body>
+</html>
